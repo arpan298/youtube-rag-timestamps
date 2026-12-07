@@ -36,7 +36,8 @@ flowchart LR
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt          # search and web app
+pip install -r requirements-ingest.txt   # only needed to transcribe with Whisper
 ```
 
 1. Copy `config.example.json` to `config.json`.
@@ -62,6 +63,24 @@ What part do you want to watch? what is a for loop
    https://www.youtube.com/watch?v=VIDEO_ID&t=749s
 ```
 
+## Web app
+
+```bash
+streamlit run app.py
+```
+
+Create `.streamlit/secrets.toml` (ignored by Git) with:
+
+```toml
+QDRANT_URL = "https://YOUR-CLUSTER-ID.REGION.aws.cloud.qdrant.io:6333"
+QDRANT_API_KEY = "your-read-only-key"
+QDRANT_COLLECTION = "dsa_videos"
+```
+
+Use a **read-only** API key for the web app. To host it free, deploy `app.py` on Streamlit Community Cloud and paste the same three lines into the app's **Secrets** setting.
+
+**Live demo:** _add your Streamlit link here after deploying._
+
 ## Project structure
 
 | File | Purpose |
@@ -69,6 +88,7 @@ What part do you want to watch? what is a for loop
 | `transcribe_timestamps.py` | Transcribes audio with Whisper and saves `.srt` files |
 | `build_exact_chunks.py` | Builds time-based chunks and uploads them to Qdrant |
 | `search_exact.py` | Semantic search that opens the video at the matching second |
+| `app.py` | Streamlit web app: search box and a video player that starts at the matching second |
 | `config.py` | Loads settings from `config.json` |
 | `config.example.json` | Template for your own `config.json` |
 
@@ -81,7 +101,7 @@ What part do you want to watch? what is a for loop
 ## Roadmap
 
 - [ ] One command that takes a playlist link, downloads the audio, transcribes it and indexes it
-- [ ] Web page with the YouTube player starting at the matching second
+- [x] Web page with the YouTube player starting at the matching second
 - [ ] Optional LLM summary of the matched section
 - [ ] Multilingual embeddings
 
