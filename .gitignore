@@ -1,0 +1,11 @@
+config.json
+model_cache/
+whisper-env/
+__pycache__/
+.env
+*.srt
+*.vtt
+*.mp3
+*.wav
+DSA_*.json
+DSA_*_75sec_chunks.txt

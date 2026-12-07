@@ -1,0 +1,31 @@
+{
+  "qdrant_url": "https://YOUR-CLUSTER-ID.REGION.aws.cloud.qdrant.io:6333",
+  "collection": "dsa_videos",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "videos": [
+    {
+      "day": 1,
+      "title": "Day 1 - DSA Basics (C++/Python)",
+      "video_id": "mjuMIHHbkT8",
+      "audio_prefix": "004"
+    },
+    {
+      "day": 2,
+      "title": "Day 2 - Patterns, If-Else, Loops",
+      "video_id": "1bXdrfP5vwA",
+      "audio_prefix": "003"
+    },
+    {
+      "day": 3,
+      "title": "Day 3 - Functions in DSA",
+      "video_id": "pPOjiA1NEPw",
+      "audio_prefix": "002"
+    },
+    {
+      "day": 4,
+      "title": "Day 4 - Arrays and Linked List",
+      "video_id": "jk_A6Aue98I",
+      "audio_prefix": "001"
+    }
+  ]
+}
