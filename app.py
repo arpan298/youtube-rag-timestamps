@@ -11,11 +11,19 @@ LEAD_IN = 5                                # start a few seconds early so the se
 
 @st.cache_resource(show_spinner="Connecting to Qdrant...")
 def get_client():
-    url = st.secrets["QDRANT_URL"]
-    key = st.secrets["QDRANT_API_KEY"]
-    # Private diagnostics: shown only in the app's log (Manage app), never the key itself.
-    print(f"[diag] url={url} key_length={len(key)} starts_with_eyJ={key.startswith('eyJ')} "
-          f"dots={key.count('.')} has_whitespace={any(c.isspace() for c in key)}", file=sys.stderr, flush=True)
+    url = str(st.secrets["QDRANT_URL"]).strip()
+    key = str(st.secrets["QDRANT_API_KEY"]).strip()
+    problems = []
+    if not url.startswith("https://") or "eyJ" in url:
+        problems.append("QDRANT_URL must be the cluster address starting with https:// "
+                        "(the API key may have been pasted there by mistake).")
+    if len(key) < 100 or not key.startswith("eyJ"):
+        problems.append("QDRANT_API_KEY does not look like a full API key.")
+    if problems:
+        raise ValueError(" ".join(problems))
+    # Private diagnostics (app log only). Prints facts about the secrets, never their values.
+    print(f"[diag] url_length={len(url)} url_ends_6333={url.endswith(':6333')} "
+          f"key_length={len(key)} dots={key.count('.')}", file=sys.stderr, flush=True)
     return QdrantClient(url=url, api_key=key, timeout=60, check_compatibility=False)
 
 
