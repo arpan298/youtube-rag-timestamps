@@ -1,4 +1,5 @@
 """Web app: type a question, watch the video from the exact moment it is explained."""
+import sys
 import streamlit as st
 from qdrant_client import QdrantClient, models
 
@@ -10,12 +11,12 @@ LEAD_IN = 5                                # start a few seconds early so the se
 
 @st.cache_resource(show_spinner="Connecting to Qdrant...")
 def get_client():
-    return QdrantClient(
-        url=st.secrets["QDRANT_URL"],
-        api_key=st.secrets["QDRANT_API_KEY"],
-        timeout=60,
-        check_compatibility=False,
-    )
+    url = st.secrets["QDRANT_URL"]
+    key = st.secrets["QDRANT_API_KEY"]
+    # Private diagnostics: shown only in the app's log (Manage app), never the key itself.
+    print(f"[diag] url={url} key_length={len(key)} starts_with_eyJ={key.startswith('eyJ')} "
+          f"dots={key.count('.')} has_whitespace={any(c.isspace() for c in key)}", file=sys.stderr, flush=True)
+    return QdrantClient(url=url, api_key=key, timeout=60, check_compatibility=False)
 
 
 def search(question, day, limit):
@@ -45,6 +46,7 @@ if question:
     try:
         results = search(question, day, limit)
     except Exception as e:
+        print(f"[diag] search failed: {e}", file=sys.stderr, flush=True)
         st.error("Could not reach Qdrant. The free cluster may be suspended (reactivate it in "
                  f"Qdrant Cloud) or the secrets are wrong.\n\nDetails: {e}")
         st.stop()
