@@ -10,6 +10,11 @@ LEAD_IN = 5                                # start a few seconds early so the se
 
 
 @st.cache_resource(show_spinner="Connecting to Qdrant...")
+def make_client(url, key):
+    # Cached per (url, key): if the secrets change, a new connection is made automatically.
+    return QdrantClient(url=url, api_key=key, timeout=60, check_compatibility=False)
+
+
 def get_client():
     url = str(st.secrets["QDRANT_URL"]).strip()
     key = str(st.secrets["QDRANT_API_KEY"]).strip()
@@ -21,10 +26,11 @@ def get_client():
         problems.append("QDRANT_API_KEY does not look like a full API key.")
     if problems:
         raise ValueError(" ".join(problems))
-    # Private diagnostics (app log only). Prints facts about the secrets, never their values.
+    # Private diagnostics (app log only): facts about the secrets, never their full values.
     print(f"[diag] url_length={len(url)} url_ends_6333={url.endswith(':6333')} "
-          f"key_length={len(key)} dots={key.count('.')}", file=sys.stderr, flush=True)
-    return QdrantClient(url=url, api_key=key, timeout=60, check_compatibility=False)
+          f"key_length={len(key)} dots={key.count('.')} key_last4={key[-4:]}",
+          file=sys.stderr, flush=True)
+    return make_client(url, key)
 
 
 def search(question, day, limit):
