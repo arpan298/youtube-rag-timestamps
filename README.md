@@ -1,5 +1,7 @@
 # YouTube RAG with Exact Timestamps
 
+[![Live demo](https://img.shields.io/badge/live%20demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://youtube-rag-timestamps.streamlit.app)
+
 Ask a question about a YouTube playlist and get the **video opened at the exact moment** where the topic is explained.
 
 Instead of returning text, this project returns a link such as `youtube.com/watch?v=VIDEO_ID&t=SECONDS`, so you watch the explanation itself.
@@ -79,7 +81,7 @@ QDRANT_COLLECTION = "dsa_videos"
 
 Use a **read-only** API key for the web app. To host it free, deploy `app.py` on Streamlit Community Cloud and paste the same three lines into the app's **Secrets** setting.
 
-**Live demo:** _add your Streamlit link here after deploying._
+**Live demo:** [youtube-rag-timestamps.streamlit.app](https://youtube-rag-timestamps.streamlit.app)
 
 ## Project structure
 
